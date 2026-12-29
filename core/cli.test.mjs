@@ -7,7 +7,7 @@ import {startSyntheticUpstream} from "../examples/synthetic-upstream.mjs";
 test("actual node core/server.mjs entrypoint starts, authenticates, forwards and serves health",async t=>{
  const clientKey="cli-test-synthetic-key-123456";
  const upstream=await startSyntheticUpstream();
- const proc=spawn(process.execPath,[fileURLToPath(new URL("./server.mjs",import.meta.url))],{env:{...process.env,WEB_BRIDGE_PORT:"0",WEB_BRIDGE_UPSTREAM_URL:upstream.baseUrl,WEB_BRIDGE_API_KEY:clientKey,WEB_BRIDGE_UPSTREAM_API_KEY:""},stdio:["ignore","pipe","pipe"],windowsHide:true});
+ const proc=spawn(process.execPath,[fileURLToPath(new URL("./server.mjs",import.meta.url))],{env:{...process.env,WEB_BRIDGE_MODE:"api",WEB_BRIDGE_PORT:"0",WEB_BRIDGE_UPSTREAM_URL:upstream.baseUrl,WEB_BRIDGE_API_KEY:clientKey,WEB_BRIDGE_UPSTREAM_API_KEY:""},stdio:["ignore","pipe","pipe"],windowsHide:true});
  t.after(async()=>{if(proc.exitCode===null&&!proc.killed)proc.kill();await upstream.stop();});
  const base=await new Promise((resolve,reject)=>{
    let output="";const limit=setTimeout(()=>reject(Error("CLI did not start")),7000);
