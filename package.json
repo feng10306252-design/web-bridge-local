@@ -1,17 +1,19 @@
 {
   "name": "web-bridge-local",
-  "version": "2.0.0-rc.1",
+  "version": "2.1.0-rc.1",
   "private": true,
   "type": "module",
-  "description": "Local authenticated bridge for explicitly authorized OpenAI-compatible API endpoints",
+  "description": "Vendor-neutral local bridge for explicitly authorized webpage conversations and API endpoints",
   "license": "MIT",
   "engines": {
     "node": ">=22"
   },
   "scripts": {
     "start": "node core/server.mjs",
-    "test": "node --test core/bridge-policy.test.mjs core/job-queue.test.mjs core/server.integration.test.mjs core/cli.test.mjs",
-    "demo": "node examples/demo.mjs"
+    "test": "node --test core/bridge-policy.test.mjs core/job-queue.test.mjs core/server.integration.test.mjs core/cli.test.mjs core/page-server.test.mjs",
+    "demo": "node examples/demo.mjs",
+    "demo:webpage": "node examples/webpage-demo.mjs",
+    "test:browser": "python tests/browser_e2e.py"
   },
   "repository": {
     "type": "git",

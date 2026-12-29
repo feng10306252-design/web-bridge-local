@@ -1,18 +1,23 @@
 # Web Bridge Local
 
-A maintained release candidate for a local, authenticated gateway to explicitly authorized OpenAI-compatible API endpoints. It retains the earlier bridge's local HTTP routes, FIFO job queue and status page while replacing browser-session automation with supported API transport.
+Version 2.1.0-rc.1 is a vendor-neutral local bridge for **explicitly authorized webpage conversations** and standard OpenAI-compatible API endpoints.
 
-- Loopback-only listener, separate client and upstream credentials, origin/host checks, no redirects or retries.
-- Native upstream Models, Chat Completions, SSE and tool calls; Responses and image routes require upstream-native support.
-- Node.js 22+, no third-party runtime dependencies.
-- `npm test` exercises isolated local synthetic services, with no real account or metered cloud request.
-- `npm run demo` launches a local synthetic example and prints its health dashboard URL.
-- Set WEB_BRIDGE_UPSTREAM_URL and a separate random WEB_BRIDGE_API_KEY in the local environment; set WEB_BRIDGE_UPSTREAM_API_KEY when required. Run `npm start`.
+In webpage mode, the webpage owner integrates the opt-in ES module, declares model IDs and capabilities, and supplies an allowed chat handler. The bridge then routes a local Chat Completions request to that exact connected page; the page emits content deltas, native function calls, completion, or structured errors. No scraping, browser-session extraction, arbitrary page injection, unofficial consumer-session reuse, rate-limit evasion, or automatic account rotation is implemented. Vendor neutrality is an integration contract, not compatibility with every website.
 
-This does not turn ChatGPT Plus subscriptions into APIs. It does not read cookies or login sessions, supply extra quotas, or bypass restrictions. Only use endpoints you are authorized to call and relay; API usage can incur charges. See the Chinese README and SECURITY.md.
+- **Webpage mode:** Models, Chat Completions (ordinary/SSE), and native tools when explicitly advertised. Full text message history is passed per request; a caller-provided session label is isolated in the target page. Responses, image APIs, and arbitrary multimodal features are not supported in webpage mode.
+- **API mode (default):** The prior authorized standard API gateway remains, preserving Models, Chat Completions, SSE, Responses and image pass-through when the upstream natively supports them.
+- Independent client, page and upstream credentials; exact allowed Origin, loopback-only listener, model/connection ownership, bounded queue, heartbeat, sequence validation, cancellation, timeouts, no automatic retries. No conversation data or credentials are persisted by the bridge.
+- Node.js 22+, zero third-party runtime dependencies. Optional browser tests require Playwright/Chromium.
 
-This repository does not include the earlier private adapters, browser extensions, third-party vendor components or runtime data.
+## Start an offline demo
+```sh
+npm test
+npm run demo:webpage
+```
+Open the local status URL printed in the terminal. Connect demo pages A/B using the temporary page key, then use the separate client key to call the listed models through `/v1/chat/completions`. These are genuine synthetic browser chat handlers, not cloud AI models. `npm run demo` still starts the older standard API-only offline synthetic demo.
 
-## License
+For production webpage integration use `WEB_BRIDGE_MODE=webpage`, separate random `WEB_BRIDGE_API_KEY` and `WEB_BRIDGE_PAGE_KEY`, explicit permitted origin(s) where necessary, and `npm start`. The [webpage adapter contract](docs/WEBPAGE_ADAPTER.md) documents model discovery, authorized handler integration, event semantics, limits and examples. A Responses-only client cannot use webpage mode directly. For API-only mode see the [Chinese README](README.md).
 
-[MIT](LICENSE). The license covers this repository only and does not grant access to external services or unpublished components.
+Only integrate pages you own or have explicit authority to integrate, respecting browser security and the provider's service/usage policies. The separately licensed private legacy code, browser extensions, private adapters and runtime data are excluded.
+
+[MIT](LICENSE) · [Security](SECURITY.md) · [Testing](docs/TESTING.md).
