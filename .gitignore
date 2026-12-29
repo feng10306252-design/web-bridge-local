@@ -1,0 +1,17 @@
+.env
+.env.*
+!.env.example
+runtime/*
+!runtime/.gitkeep
+logs/
+tmp/
+output/
+outputs/
+uploads/
+node_modules/
+*.key
+*.pem
+*.pfx
+*.log
+.DS_Store
+Thumbs.db
